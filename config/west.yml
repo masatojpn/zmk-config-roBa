@@ -7,10 +7,10 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: d0ee30bfaa8b6662d602d35e83c89bde278c292a
       import: app/west.yml
     - name: zmk-pmw3610-driver
       remote: kumamuk-git
-      revision: main
+      revision: c05f535a51bd03ab62c6e2abc18e7a351c8e01c8
   self:
     path: config
