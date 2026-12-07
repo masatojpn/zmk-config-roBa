@@ -20,12 +20,14 @@
         mac_to_windows {
             bindings = <&to 1>;
             key-positions = <0 9>;
+            timeout-ms = <150>;
             layers = <0>;
         };
 
         windows_to_mac {
             bindings = <&to 0>;
             key-positions = <0 9>;
+            timeout-ms = <150>;
             layers = <1>;
         };
 
@@ -264,7 +266,7 @@
 
         windows_mouse {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans                    &trans    &mkp MB2  &mo 5   &trans
+&trans  &trans  &trans  &trans  &trans                      &trans                    &trans    &mkp MB2  &mo 13   &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                    &mkp MB1  &trans    &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                    &trans    &trans    &trans  &trans
 &trans  &kp LGUI  &trans  &trans  &trans  &trans      &trans  &kp LG(LS(S))                              &trans
@@ -291,6 +293,15 @@
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
+        };
+
+        windows_scroll {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
+            >;
         };
     };
 };
