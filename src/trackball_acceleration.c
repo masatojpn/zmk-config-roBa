@@ -29,7 +29,11 @@ struct accel_data {
 static int32_t gain_for_speed(const struct accel_config *cfg, int32_t speed) {
     int32_t range = cfg->high_speed - cfg->low_speed;
     int32_t t = CLAMP(speed - cfg->low_speed, 0, range);
-    return cfg->low_gain + (cfg->high_gain - cfg->low_gain) * t / range;
+    // Delay acceleration until faster movement; preserve both endpoint gains.
+    // Use 64-bit intermediates so tuning the speed range cannot overflow.
+    return cfg->low_gain +
+           (int32_t)((int64_t)(cfg->high_gain - cfg->low_gain) * t * t /
+                     ((int64_t)range * range));
 }
 
 static int32_t scale(int32_t value, int32_t gain, int32_t *remainder) {
