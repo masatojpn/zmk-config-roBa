@@ -19,8 +19,8 @@
         compatible = "roba,trackball-acceleration";
         #input-processor-cells = <0>;
         // Gain in percent; speed in sensor counts per 8 ms.
-        low-gain = <65>;
-        high-gain = <280>;
+        low-gain = <60>;
+        high-gain = <220>;
         low-speed = <3>;
         high-speed = <28>;
     };
