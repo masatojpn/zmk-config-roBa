@@ -15,9 +15,20 @@
 };
 
 / {
+    trackball_acceleration: trackball_acceleration {
+        compatible = "roba,trackball-acceleration";
+        #input-processor-cells = <0>;
+        // Gain in percent; speed in sensor counts per 8 ms.
+        low-gain = <65>;
+        high-gain = <280>;
+        low-speed = <3>;
+        high-speed = <28>;
+    };
+
     trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball>;
+        input-processors = <&trackball_acceleration>;
 
     };
 };

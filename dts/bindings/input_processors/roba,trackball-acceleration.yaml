@@ -1,0 +1,16 @@
+description: Velocity-sensitive trackball pointer acceleration
+compatible: "roba,trackball-acceleration"
+include: ip_zero_param.yaml
+properties:
+  low-gain:
+    type: int
+    default: 65
+  high-gain:
+    type: int
+    default: 280
+  low-speed:
+    type: int
+    default: 3
+  high-speed:
+    type: int
+    default: 28
